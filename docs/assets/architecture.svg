@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="emGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrCy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrAm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E293B"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="560" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="560" rx="16" fill="url(#dots)" opacity="0.65"/>
+  <rect x="1" y="1" width="1198" height="558" rx="15" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <text x="40" y="46" fill="#F8FAFC" font-size="22" font-weight="700">LedgerCore Architecture</text>
+  <text x="40" y="68" fill="#94A3B8" font-size="13">ACID double-entry ledger with integer minor units, atomic idempotency, two-phase holds, and reconciliation audits</text>
+  <line x1="40" y1="84" x2="1160" y2="84" stroke="url(#emGrad)" stroke-width="2" opacity="0.7"/>
+
+  <!-- Column 1: Clients & Middleware -->
+  <g transform="translate(40, 118)">
+    <rect width="230" height="400" rx="12" fill="#111827" stroke="#06B6D4" stroke-width="1.5"/>
+    <rect width="230" height="34" rx="12" fill="#0E7490" opacity="0.35"/>
+    <text x="16" y="22" fill="#22D3EE" font-size="12" font-weight="700" letter-spacing="1">API GATEWAY LAYER</text>
+
+    <rect x="14" y="50" width="202" height="72" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="72" fill="#F8FAFC" font-size="13" font-weight="600">REST Clients / Swagger</text>
+    <text x="26" y="90" fill="#94A3B8" font-size="11">X-API-Key (HMAC compare)</text>
+    <text x="26" y="106" fill="#22D3EE" font-size="11">Idempotency-Key Header</text>
+
+    <rect x="14" y="138" width="202" height="72" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="160" fill="#F8FAFC" font-size="13" font-weight="600">Sliding-Window Limiter</text>
+    <text x="26" y="178" fill="#94A3B8" font-size="11">Per-IP request quotas</text>
+    <text x="26" y="194" fill="#FBBF24" font-size="11">429 + Retry-After header</text>
+
+    <rect x="14" y="226" width="202" height="156" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="26" y="248" fill="#34D399" font-size="12" font-weight="700">VERSIONED ROUTES (/api/v1)</text>
+    <text x="26" y="272" fill="#CBD5E1" font-size="11.5">• /accounts &amp; /statement</text>
+    <text x="26" y="294" fill="#CBD5E1" font-size="11.5">• /transactions/deposits</text>
+    <text x="26" y="316" fill="#CBD5E1" font-size="11.5">• /transactions/withdrawals</text>
+    <text x="26" y="338" fill="#CBD5E1" font-size="11.5">• /transactions/transfers</text>
+    <text x="26" y="360" fill="#CBD5E1" font-size="11.5">• /holds (capture / void)</text>
+  </g>
+
+  <!-- Column 2: Domain Services -->
+  <g transform="translate(320, 118)">
+    <rect width="310" height="400" rx="12" fill="#111827" stroke="url(#emGrad)" stroke-width="2"/>
+    <rect width="310" height="36" rx="12" fill="#065F46" opacity="0.45"/>
+    <text x="16" y="23" fill="#6EE7B7" font-size="12" font-weight="700" letter-spacing="1">CORE LEDGER ENGINE</text>
+
+    <rect x="14" y="50" width="282" height="92" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+    <text x="26" y="72" fill="#F8FAFC" font-size="13.5" font-weight="700">Double-Entry Posting Engine</text>
+    <text x="26" y="91" fill="#34D399" font-size="11.5">SUM(DEBIT) == SUM(CREDIT) invariant</text>
+    <text x="26" y="109" fill="#94A3B8" font-size="11">Deterministic sorted account lock order</text>
+    <text x="26" y="126" fill="#94A3B8" font-size="11">Integer minor units (paise / cents only)</text>
+
+    <rect x="14" y="156" width="282" height="98" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1"/>
+    <text x="26" y="178" fill="#FCD34D" font-size="13" font-weight="700">Atomic Idempotency Engine</text>
+    <text x="26" y="197" fill="#CBD5E1" font-size="11">SHA-256 request fingerprint check</text>
+    <text x="26" y="214" fill="#94A3B8" font-size="11">Same key + same body → Cached replay</text>
+    <text x="26" y="231" fill="#F87171" font-size="11">Same key + new body → 409 Conflict</text>
+
+    <rect x="14" y="268" width="282" height="114" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+    <text x="26" y="290" fill="#7DD3FC" font-size="13" font-weight="700">Two-Phase Payment Holds</text>
+    <text x="26" y="309" fill="#CBD5E1" font-size="11">1. Hold: available_minor -= amount</text>
+    <text x="26" y="327" fill="#34D399" font-size="11">2a. Capture (Full/Partial): post entry</text>
+    <text x="26" y="345" fill="#94A3B8" font-size="11">     + auto-release uncaptured remainder</text>
+    <text x="26" y="363" fill="#FBBF24" font-size="11">2b. Void: restore available_minor</text>
+  </g>
+
+  <!-- Column 3: ACID Database -->
+  <g transform="translate(680, 118)">
+    <rect width="235" height="400" rx="12" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
+    <rect width="235" height="34" rx="12" fill="#065F46" opacity="0.35"/>
+    <text x="16" y="22" fill="#6EE7B7" font-size="12" font-weight="700" letter-spacing="1">ACID PERSISTENCE (WAL)</text>
+
+    <rect x="14" y="50" width="207" height="58" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="71" fill="#F8FAFC" font-size="13" font-weight="600">accounts</text>
+    <text x="26" y="89" fill="#94A3B8" font-size="11">balance_minor, available_minor</text>
+
+    <rect x="14" y="118" width="207" height="58" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="139" fill="#F8FAFC" font-size="13" font-weight="600">transactions</text>
+    <text x="26" y="157" fill="#94A3B8" font-size="11">DEPOSIT, TRANSFER, CAPTURE</text>
+
+    <rect x="14" y="186" width="207" height="62" rx="8" fill="#1E293B" stroke="#10B981"/>
+    <text x="26" y="207" fill="#34D399" font-size="13" font-weight="700">ledger_entries</text>
+    <text x="26" y="225" fill="#CBD5E1" font-size="11">Append-only DEBIT / CREDIT</text>
+    <text x="26" y="240" fill="#94A3B8" font-size="10.5">CHECK (amount_minor &gt; 0)</text>
+
+    <rect x="14" y="258" width="207" height="54" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="279" fill="#F8FAFC" font-size="13" font-weight="600">holds</text>
+    <text x="26" y="296" fill="#94A3B8" font-size="11">ACTIVE → CAPTURED / VOIDED</text>
+
+    <rect x="14" y="322" width="207" height="60" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="26" y="343" fill="#F8FAFC" font-size="13" font-weight="600">idempotency_keys</text>
+    <text x="26" y="361" fill="#FBBF24" font-size="11">Committed in same TX</text>
+  </g>
+
+  <!-- Column 4: Reconciliation & Audit -->
+  <g transform="translate(960, 118)">
+    <rect width="200" height="400" rx="12" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+    <rect width="200" height="34" rx="12" fill="#78350F" opacity="0.45"/>
+    <text x="16" y="22" fill="#FCD34D" font-size="12" font-weight="700" letter-spacing="1">AUDIT &amp; PROOF</text>
+
+    <rect x="14" y="50" width="172" height="120" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="24" y="72" fill="#34D399" font-size="12.5" font-weight="700">/audit/reconcile</text>
+    <text x="24" y="92" fill="#CBD5E1" font-size="11">• Recomputes balances</text>
+    <text x="24" y="110" fill="#CBD5E1" font-size="11">• Checks active holds</text>
+    <text x="24" y="128" fill="#CBD5E1" font-size="11">• Detects 1-paise drift</text>
+    <text x="24" y="148" fill="#FBBF24" font-size="11">HEALTHY / DRIFT</text>
+
+    <rect x="14" y="184" width="172" height="90" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="24" y="206" fill="#22D3EE" font-size="12.5" font-weight="700">/audit/trial-balance</text>
+    <text x="24" y="226" fill="#CBD5E1" font-size="11">Grouped by currency &amp;</text>
+    <text x="24" y="244" fill="#CBD5E1" font-size="11">account_type (net = 0)</text>
+
+    <rect x="14" y="288" width="172" height="94" rx="8" fill="#0F172A" stroke="#10B981"/>
+    <text x="24" y="310" fill="#6EE7B7" font-size="12" font-weight="700">STRESS-TESTED</text>
+    <text x="24" y="330" fill="#CBD5E1" font-size="11">30-thread double-spend</text>
+    <text x="24" y="348" fill="#CBD5E1" font-size="11">40-thread bidirectional</text>
+    <text x="24" y="366" fill="#34D399" font-size="11" font-weight="600">23/23 Tests Passing</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="270" y1="260" x2="313" y2="260" stroke="#22D3EE" stroke-width="2.4" marker-end="url(#arrCy)"/>
+  <line x1="630" y1="260" x2="673" y2="260" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrEm)"/>
+  <line x1="915" y1="260" x2="953" y2="260" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#arrAm)"/>
+</svg>
