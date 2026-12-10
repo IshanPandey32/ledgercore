@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ledgercore
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///data/ledgercore.db
+      - key: API_KEY
+        generateValue: true
